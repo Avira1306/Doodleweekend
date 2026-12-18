@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://doodleweekend.com/sitemap.xml
