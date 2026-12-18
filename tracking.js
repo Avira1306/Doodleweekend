@@ -7,7 +7,7 @@
    Nothing loads until an ID is filled in. */
 (function () {
   var GA_ID = 'G-V5QV5T22TD';     // e.g. 'G-AB12CD34EF'
-  var PIXEL_ID = '';  // e.g. '123456789012345'
+  var PIXEL_ID = '1715311876601597';  // e.g. '123456789012345'
 
   /* ---- Google Analytics 4 ---- */
   if (GA_ID) {
