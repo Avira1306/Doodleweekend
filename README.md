@@ -20,7 +20,7 @@ Images use WebP with JPG/PNG fallbacks. Registration requests are delivered by e
 - Framework preset: None
 - Build command: *(leave empty)*
 - Build output directory: `/`
-- Auto-deploy from GitHub reconnected on Dec 18, 2026 (repo access confirmed).
+- Auto-deploy from GitHub reconnected on Dec 18, 2026 (repo access confirmed, reconnected again).
 
 ## Site files
 
