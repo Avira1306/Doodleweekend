@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "doodleweekend",
+  "account_id": "c6254b16b94a68b9e303c2edaa869dfc",
+  "compatibility_date": "2026-12-16",
+  "observability": { "enabled": true },
+  "assets": { "directory": "." },
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "doodleweekend.com", "custom_domain": true },
+    { "pattern": "www.doodleweekend.com", "custom_domain": true }
+  ]
+}
