@@ -51,6 +51,12 @@
       });
     }
 
+    // Parent sent their UPI payment reference after registering
+    document.addEventListener('dw:paid', function () {
+      ga('add_payment_info', { currency: 'INR', value: 499, payment_type: 'UPI' });
+      fb('AddPaymentInfo', { currency: 'INR', value: 499 });
+    });
+
     document.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a,button') : null;
       if (!a) return;
@@ -59,6 +65,11 @@
       if (href.indexOf('#register') > -1) {
         ga('click_register', { from_page: page, button_text: (a.textContent || '').trim().slice(0, 40) });
         fb('ClickRegister', { from_page: page }, true);
+      }
+      // WhatsApp chat button
+      else if (href.indexOf('wa.me/') > -1) {
+        ga('click_whatsapp', { from_page: page });
+        fb('Contact', { method: 'whatsapp' });
       }
       // Direct email links
       else if (href.indexOf('mailto:') === 0) {

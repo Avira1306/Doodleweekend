@@ -4,10 +4,32 @@
   "account_id": "c6254b16b94a68b9e303c2edaa869dfc",
   "compatibility_date": "2026-12-16",
   "observability": { "enabled": true },
-  "assets": { "directory": "." },
+  "main": "worker/index.js",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
   "workers_dev": true,
   "routes": [
     { "pattern": "doodleweekend.com", "custom_domain": true },
     { "pattern": "www.doodleweekend.com", "custom_domain": true }
+  ],
+  // Registration + UPI settings. These are public (parents see the UPI ID when they pay).
+  // The Resend API key is NOT here: it is a Worker secret named RESEND_API_KEY,
+  // added in Cloudflare > Workers > doodleweekend > Settings > Variables and Secrets.
+  "vars": {
+    "UPI_ID": "9599527020@upi",
+    "UPI_NAME": "Rashmi Bhandari",
+    "FEE": "499",
+    "ADMIN_EMAIL": "Doodleweekend@gmail.com",
+    "FROM_EMAIL": "Doodle Weekend <hello@doodleweekend.com>",
+    "REPLY_TO": "Doodleweekend@gmail.com",
+    "SITE_URL": "https://doodleweekend.com",
+    "TEAMS_LINK": ""
+  },
+  // At most 5 form sends per minute from one network address.
+  "ratelimits": [
+    { "name": "FORM_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
   ]
 }

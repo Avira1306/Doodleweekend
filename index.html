@@ -98,7 +98,7 @@
         {"@type": "Question", "name": "Is it live or recorded?", "acceptedAnswer": {"@type": "Answer", "text": "Every session is live on Microsoft Teams, with Rashmi demonstrating each step on camera. Sessions are not recorded."}},
         {"@type": "Question", "name": "How big is a group?", "acceptedAnswer": {"@type": "Answer", "text": "We plan for 100–200 children per group with a moderator. Sessions are guided as a group, so individual feedback cannot be guaranteed. Common questions are answered in the moderated Q&A."}},
         {"@type": "Question", "name": "What do we need at home?", "acceptedAnswer": {"@type": "Answer", "text": "A device with Microsoft Teams, a clear table and the usual materials: plain paper, pencil, eraser, crayons or sketch pens, scrap paper, glue stick, and a clean small cardboard box with the top already cut open. The exact list is emailed before the weekend."}},
-        {"@type": "Question", "name": "How do I register and pay?", "acceptedAnswer": {"@type": "Answer", "text": "Fill in the short registration form on this page, or email Doodleweekend@gmail.com, with the parent’s name, child’s age and preferred weekend. We reply with availability and payment details. Your seat is confirmed once payment is received."}},
+        {"@type": "Question", "name": "How do I register and pay?", "acceptedAnswer": {"@type": "Answer", "text": "Fill in the short registration form on this page with the parent’s name, child’s age and preferred weekend. The next step shows a UPI QR code and a Pay ₹499 button, and we email you the payment details too. After paying, enter the UPI reference number from your payment app. Your seat is confirmed once Rashmi sees your payment, and we email you when it is. You can also email Doodleweekend@gmail.com."}},
         {"@type": "Question", "name": "What if we miss a session?", "acceptedAnswer": {"@type": "Answer", "text": "Your child can still attend the remaining sessions of that weekend. Missed sessions are not refunded. If we cancel or reschedule, you get a full refund or a free move to another weekend."}}
       ]
     }
@@ -199,6 +199,20 @@ article img{display:block;width:100%;height:auto}
 .fhp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #status{font-weight:700;margin-top:12px;min-height:24px;max-width:74ch}
 .sticky-reg{display:none}
+.paystep{margin-top:8px;max-width:780px}
+.paystep h3{font-size:24px;margin:0 0 6px;outline:none}
+.paygrid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:start;margin:16px 0 20px}
+.qrbox{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:10px;text-align:center;box-shadow:3px 3px 0 var(--ink)}
+.qrbox svg{display:block;width:100%;height:auto}
+.qrbox small{font-weight:700;font-size:13px}
+.apps{font-size:14.5px;margin:12px 0}
+.apps a{color:var(--ink);font-weight:700}
+.paydl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:15.5px}
+.paydl dt{font-weight:700}
+.paydl dd{margin:0;overflow-wrap:anywhere}
+.mini{font:700 13px "Segoe UI",system-ui,sans-serif;background:#fff;border:1.5px solid var(--ink);border-radius:20px;padding:2px 10px;margin-left:6px;cursor:pointer;color:var(--ink)}
+.okbox{background:var(--mint);border:2px solid var(--ink);border-radius:14px;padding:12px 14px}
+@media(max-width:760px){.paygrid{grid-template-columns:1fr}.qrbox{max-width:230px}}
 .teacher,.kit,.contact{padding:clamp(22px,4vw,44px);border-radius:24px;margin:30px 0}
 .teacher{background:#fff;border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink);display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:center}
 .teacher-photo{display:block;width:100%;max-width:480px;height:auto;border:2px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);background:#fff}
@@ -372,7 +386,7 @@ footer small{display:block;margin-top:4px;font-weight:600;max-width:44ch}
 <details><summary>Is it live or recorded?</summary><p>Every session is live on Microsoft Teams, with Rashmi demonstrating each step on camera. Sessions are not recorded.</p></details>
 <details><summary>How big is a group?</summary><p>We plan for 100–200 children per group with a moderator. Sessions are guided as a group, so individual feedback cannot be guaranteed. Common questions are answered in the moderated Q&amp;A.</p></details>
 <details><summary>What do we need at home?</summary><p>A device with Microsoft Teams, a clear table and the usual materials: plain paper, pencil, eraser, crayons or sketch pens, scrap paper, glue stick, and a clean small cardboard box with the top already cut open. The exact list is emailed before the weekend.</p></details>
-<details><summary>How do I register and pay?</summary><p>Fill in the short registration form on this page, or email <a href="mailto:Doodleweekend@gmail.com">Doodleweekend@gmail.com</a>, with the parent’s name, child’s age and preferred weekend. We reply with availability and payment details. Your seat is confirmed once payment is received.</p></details>
+<details><summary>How do I register and pay?</summary><p>Fill in the short registration form on this page with the parent’s name, child’s age and preferred weekend. The next step shows a UPI QR code and a Pay ₹499 button, and we email you the payment details too. After paying, enter the UPI reference number from your payment app. Your seat is confirmed once Rashmi sees your payment, and we email you when it is. You can also email <a href="mailto:Doodleweekend@gmail.com">Doodleweekend@gmail.com</a>.</p></details>
 <details><summary>What if we miss a session?</summary><p>Your child can still attend the remaining sessions of that weekend. Missed sessions are not refunded. If we cancel or reschedule, you get a full refund or a free move to another weekend.</p></details>
 </div></section>
 <section class="sec" id="policies"><span class="label">The fine print, in plain words</span>
@@ -381,18 +395,18 @@ footer small{display:block;margin-top:4px;font-weight:600;max-width:44ch}
 <div class="policy"><h3>Fee</h3><p>₹499 per child for one weekend pack — all three live sessions (Friday, Saturday and Sunday), about 4.5 hours including breaks. No hidden charges. Your seat is confirmed after payment.</p></div>
 <div class="policy"><h3>Cancellation by parent</h3><ul><li>Cancel before the first session starts (Friday 6:00 pm IST): full refund.</li><li>Cancel after Friday’s session but before Saturday’s session starts: 50% refund.</li><li>From the start of Saturday’s session, or for missed sessions: no refund.</li></ul><p>To cancel, email us with the registered parent’s name and the child’s first name.</p></div>
 <div class="policy"><h3>Cancellation or changes by us</h3><p>If we cancel a session or move a weekend, choose a full refund or a free transfer to another weekend. Approved refunds are processed within 5–7 working days to the original payment method.</p></div>
-<div class="policy"><h3>Privacy &amp; safety</h3><p>We collect only a parent’s contact details and the child’s age (and first name, if you share it) to manage registration. Form details are sent to our email through a form service and are not stored on this website. Sessions are not recorded and we never ask for photos or videos of children. Details are never sold; email us to access or delete them.</p></div>
+<div class="policy"><h3>Privacy &amp; safety</h3><p>We collect only a parent’s contact details and the child’s age (and first name, if you share it) to manage registration. Form details are emailed to us and to you through our website and an email service, and are not stored on this website. Sessions are not recorded and we never ask for photos or videos of children. Details are never sold; email us to access or delete them.</p></div>
 </div>
-<p class="updated">Last updated: 17 December 2026</p></section>
+<p class="updated">Last updated: 18 December 2026</p></section>
 <section class="sec" id="how"><span class="label">How it works</span>
 <h2>From enquiry to Friday’s class in 3 steps</h2>
 <div class="steps">
 <div class="step"><span>1</span><b>Send the form</b><p>Fill in the short registration form below, or email us, with the parent’s name, child’s age and preferred weekend.</p></div>
-<div class="step"><span>2</span><b>We reply with payment details</b><p>We confirm availability by email and share payment details for the ₹499 weekend pack. Your seat is confirmed once payment is received.</p></div>
-<div class="step"><span>3</span><b>Get set for the weekend</b><p>Before Friday we email your Microsoft Teams joining details, the exact projects for that weekend and the materials list.</p></div>
+<div class="step"><span>2</span><b>Pay ₹499 by UPI</b><p>Scan the QR code or tap Pay, then enter the UPI reference number from your app. We email you the payment details too.</p></div>
+<div class="step"><span>3</span><b>Seat confirmed</b><p>Once Rashmi sees your payment, we email you that your seat is confirmed. Before Friday you get the Microsoft Teams joining details, the projects and the materials list.</p></div>
 </div></section>
 <section class="contact" id="register"><span class="label">Register</span><h2>Save a seat for this weekend</h2>
-<p>Fill in the short form and we’ll reply by email with availability, payment details and what will be built that weekend. Prefer plain email? Write to <a href="mailto:Doodleweekend@gmail.com"><b>Doodleweekend@gmail.com</b></a>.</p>
+<p>Fill in the short form, then pay ₹499 by UPI on the next step. We email you the details and confirm your seat once your payment reaches us. Prefer plain email? Write to <a href="mailto:Doodleweekend@gmail.com"><b>Doodleweekend@gmail.com</b></a>.</p>
 <p class="nextweek" id="nextweek" hidden></p>
 <form id="regform" class="regform" method="post" action="https://formsubmit.co/Doodleweekend@gmail.com">
 <div class="frow">
@@ -409,14 +423,40 @@ footer small{display:block;margin-top:4px;font-weight:600;max-width:44ch}
 <input type="hidden" name="_subject" value="Doodle Weekend registration">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
-<div class="actions"><button class="btn" id="send" type="submit">Send registration request ↗</button> <a class="btn alt" href="mailto:Doodleweekend@gmail.com?subject=Doodle%20Weekend%20registration">Or email us directly</a> <button class="btn alt" id="copy" type="button" hidden>Copy my details</button></div>
+<div class="actions"><button class="btn" id="send" type="submit">Continue to payment ↗</button> <a class="btn alt" href="mailto:Doodleweekend@gmail.com?subject=Doodle%20Weekend%20registration">Or email us directly</a> <button class="btn alt" id="copy" type="button" hidden>Copy my details</button></div>
 <p class="hint">We use these details only to reply about your registration. Please leave out children’s personal details.</p>
 <div role="status" id="status" aria-live="polite"></div>
-</form></section>
+</form>
+<div class="paystep" id="paystep" hidden>
+<h3 id="payhead" tabindex="-1">Pay ₹<span class="payamt">499</span> to hold your seat</h3>
+<p class="payfor">Registration <b id="payid"></b><span id="paywk"></span>. We’ve also emailed you these payment details.</p>
+<div class="paygrid">
+<div class="qrbox"><div id="payqr"></div><small>Scan with any UPI app</small></div>
+<div class="paybox">
+<a class="btn" id="paybtn" href="#">Pay ₹<span class="payamt">499</span> with a UPI app ↗</a>
+<p class="apps">Or open in <a id="pay-gpay" href="#">Google Pay</a> · <a id="pay-phonepe" href="#">PhonePe</a> · <a id="pay-paytm" href="#">Paytm</a></p>
+<dl class="paydl"><dt>UPI ID</dt><dd><b id="payupi"></b> <button class="mini" id="copyupi" type="button">Copy</button></dd><dt>Name</dt><dd id="payname"></dd><dt>Amount</dt><dd>₹<span class="payamt">499</span></dd><dt>Payment note</dt><dd id="paynote"></dd></dl>
+</div>
+</div>
+<form id="payform" class="regform" novalidate>
+<label for="utr"><b>UPI reference number (UTR) *</b> <small>Usually 12 digits, shown in your payment app after paying</small><input id="utr" name="utr" type="text" inputmode="numeric" autocomplete="off" required minlength="6" maxlength="35" placeholder="e.g. 412345678901"></label>
+<div class="actions"><button class="btn" id="paysend" type="submit">I’ve paid, send my reference ↗</button></div>
+<div role="status" id="paystatus" aria-live="polite"></div>
+</form>
+<p class="hint">Paying later? Use the link in the email we just sent you.</p>
+</div></section>
 </main>
 <footer><div><b>Doodle Weekend</b><small>Live online art &amp; craft classes for kids aged 6–10 · Every Friday–Sunday on Microsoft Teams · India</small><small>© 2026 Doodle Weekend</small></div><div class="footlinks"><a href="#projects">Projects</a><a href="gallery.html">Gallery</a><a href="#teacher">Teacher</a><a href="#session">Live session</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#policies">Refunds &amp; privacy</a><a href="mailto:Doodleweekend@gmail.com">Doodleweekend@gmail.com</a></div></footer>
 <a class="sticky-reg" href="#register">Register ↗</a>
 <script>
+/* A pay link from the registration email carries a token in the address (#pay=...).
+   Take it out of the address straight away, before analytics loads. */
+const payLinkToken=(function(){
+ const m=/^#pay=([A-Za-z0-9_.-]+)$/.exec(location.hash||'');
+ if(m&&history.replaceState) history.replaceState(null,'',location.pathname+location.search+'#register');
+ return m?m[1]:'';
+})();
+const pageStart=Date.now();
 const email="Doodleweekend@gmail.com";
 const el=id=>document.getElementById(id);
 function copyText(t){
@@ -468,12 +508,7 @@ if(reg){
   status.textContent='We couldn’t send the form automatically just now. Your email app should open with your details ready — press send there. If it doesn’t open, tap “Copy my details” and email '+email+'.';
   window.location.href='mailto:'+email+'?subject='+encodeURIComponent('Doodle Weekend registration')+'&body='+encodeURIComponent(lastBody);
  }
- reg.addEventListener('submit',async function(e){
-  e.preventDefault();
-  if(!reg.reportValidity()) return;
-  const fd=new FormData(reg), data={};
-  fd.forEach(function(v,k){ if(k!=='_honey') data[k]=(typeof v==='string'?v.trim():v); });
-  btn.disabled=true; btn.textContent='Sending…'; status.textContent=''; copyBtn.hidden=true;
+ async function sendViaFormSubmit(data){
   let ok=false;
   try{
    const ctl=new AbortController(); const timer=setTimeout(function(){ctl.abort()},6000);
@@ -487,9 +522,87 @@ if(reg){
    status.textContent='Thank you'+(nm?', '+nm:'')+'! Your registration request has been sent. We’ll reply by email with availability and payment details.';
    reg.reset();
   }else{ fallback(data); }
-  btn.disabled=false; btn.textContent='Send registration request ↗';
+ }
+ reg.addEventListener('submit',async function(e){
+  e.preventDefault();
+  if(!reg.reportValidity()) return;
+  const fd=new FormData(reg), data={};
+  fd.forEach(function(v,k){ if(k!=='_honey') data[k]=(typeof v==='string'?v.trim():v); });
+  btn.disabled=true; btn.textContent='Sending…'; status.textContent=''; copyBtn.hidden=true;
+  let res=null;
+  try{
+   const ctl=new AbortController(); const timer=setTimeout(function(){ctl.abort()},12000);
+   const r=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,body:JSON.stringify({
+    parent:data['Parent name'],email:data['Email'],age:data['Child age'],weekend:data['Weekend'],message:data['Message']||'',
+    consent:!!data['Consent'],hp:(fd.get('_honey')||''),ms:Date.now()-pageStart})});
+   clearTimeout(timer);
+   const j=await r.json().catch(function(){return null});
+   if(r.ok&&j&&j.ok) res=j;
+  }catch(err){res=null}
+  if(res&&res.unsure){
+   const nm=(data['Parent name']||'').split(' ')[0];
+   status.textContent='Thank you'+(nm?', '+nm:'')+'! Your registration ('+res.id+') has been sent. Rashmi will email you to help pick a weekend, and then you can pay by UPI.';
+   reg.reset();
+  }else if(res){
+   reg.reset(); reg.hidden=true;
+   showPay(res.token,res.id,data['Weekend'],res.pay,res.parentEmail!==false);
+  }else{
+   /* booking system not available: send it the old way so Rashmi still gets it */
+   await sendViaFormSubmit(data);
+  }
+  btn.disabled=false; btn.textContent='Continue to payment ↗';
  });
 }
+/* UPI pay step */
+let payToken='';
+function showPay(token,id,weekend,pay,emailed){
+ payToken=token;
+ el('payid').textContent=id;
+ el('paywk').textContent=weekend?' · '+weekend:'';
+ el('payqr').innerHTML=pay.qrSvg;
+ el('paybtn').href=pay.link;
+ el('pay-gpay').href=pay.apps.gpay; el('pay-phonepe').href=pay.apps.phonepe; el('pay-paytm').href=pay.apps.paytm;
+ el('payupi').textContent=pay.upiId; el('payname').textContent=pay.name; el('paynote').textContent=pay.note;
+ document.querySelectorAll('.payamt').forEach(function(x){x.textContent=pay.amount});
+ if(!emailed) document.querySelector('.payfor').lastChild.textContent='. Please note these payment details.';
+ const ps=el('paystep'); ps.hidden=false;
+ el('payhead').focus({preventScroll:true});
+ ps.scrollIntoView({behavior:'smooth',block:'start'});
+}
+(function(){
+ const pf=el('payform'); if(!pf) return;
+ const ps=el('paystatus'), pb=el('paysend'), utr=el('utr');
+ el('copyupi').addEventListener('click',function(){
+  const b=this; copyText(el('payupi').textContent).then(function(ok){b.textContent=ok?'Copied':'Copy failed';setTimeout(function(){b.textContent='Copy'},2000)});
+ });
+ pf.addEventListener('submit',async function(e){
+  e.preventDefault();
+  const v=(utr.value||'').replace(/\s+/g,'');
+  if(!/^[A-Za-z0-9]{6,35}$/.test(v)){ps.textContent='Please enter the UPI reference number from your payment app (usually 12 digits).';utr.focus();return}
+  pb.disabled=true; pb.textContent='Sending…'; ps.textContent='';
+  let ok=false, err='';
+  try{
+   const r=await fetch('/api/paid',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:payToken,utr:v})});
+   const j=await r.json().catch(function(){return {}});
+   ok=r.ok&&j.ok; err=j.error||'';
+  }catch(x){ok=false}
+  if(ok){
+   pf.innerHTML='<p class="okbox"><b>Thank you!</b> We’ve sent your UPI reference to Rashmi. You’ll get an email as soon as your seat is confirmed.</p>';
+   document.dispatchEvent(new CustomEvent('dw:paid'));
+  }else{
+   ps.textContent=err==='invalid_utr'?'That doesn’t look like a UPI reference number. Please check it in your payment app.'
+    :err==='bad_link'?'This payment link has expired. Please email '+email+' with your registration number and UPI reference.'
+    :'We couldn’t send that just now. Please try again, or email '+email+' with your registration number and UPI reference.';
+   pb.disabled=false; pb.textContent='I’ve paid, send my reference ↗';
+  }
+ });
+ if(payLinkToken){
+  fetch('/api/pay?t='+encodeURIComponent(payLinkToken)).then(function(r){return r.json()}).then(function(j){
+   if(j&&j.ok){ if(reg) reg.hidden=true; showPay(payLinkToken,j.id,j.weekend,j.pay,true); }
+   else { const s=el('status'); if(s) s.textContent='This payment link has expired or isn’t valid. Please email '+email+' with your registration number.'; el('register').scrollIntoView(); }
+  }).catch(function(){});
+ }
+})();
 /* sticky mobile register button hides while the form is on screen */
 (function(){
  const a=document.querySelector('.sticky-reg'), r=el('register');
@@ -498,5 +611,15 @@ if(reg){
  }
 })();
 </script>
+<!-- WhatsApp chat button -->
+<style>
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:45;width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.28);border:2px solid #fff;transition:transform .15s}
+.wa-float:hover,.wa-float:focus-visible{transform:scale(1.07)}
+.wa-float:focus-visible{outline:3px solid #202447;outline-offset:3px}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+@media(max-width:760px){.wa-float{right:auto;left:14px;bottom:14px;width:52px;height:52px}}
+@media print{.wa-float{display:none}}
+</style>
+<a class="wa-float" href="https://wa.me/919599527020?text=Hi%2C%20I%27d%20like%20to%20know%20about%20Doodle%20Weekend%20classes" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" title="Chat with us on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.86 3 3.02 8.83 3.02 16c0 2.29.6 4.53 1.74 6.5L3 29l6.67-1.73A13 13 0 0 0 16.04 29C23.2 29 29.05 23.17 29.05 16S23.2 3 16.04 3zm0 23.8c-1.98 0-3.92-.53-5.61-1.53l-.4-.24-3.96 1.03 1.06-3.85-.26-.4A10.76 10.76 0 0 1 5.26 16c0-5.94 4.84-10.77 10.78-10.77 5.93 0 10.77 4.83 10.77 10.77S21.97 26.8 16.04 26.8zm5.9-8.07c-.32-.16-1.91-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.26-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.91-1.79-2.23-.19-.32-.02-.5.14-.66.14-.14.32-.38.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.22 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.69 0 1.58 1.16 3.12 1.32 3.33.16.22 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.25 1.48.21 2.03.13.62-.09 1.91-.78 2.18-1.53.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38z"/></svg></a>
 </body>
 </html>
