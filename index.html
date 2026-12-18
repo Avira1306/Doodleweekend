@@ -142,6 +142,8 @@ section[id]{scroll-margin-top:86px}
 .hero .label{display:block;margin-bottom:2px}
 .hero-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 12px}
 .hero-btns .btn{margin:0}
+.nextdates{display:inline-block;margin:0 0 12px;background:var(--gold);border:1.7px solid var(--ink);border-radius:40px;padding:5px 14px;font-size:15px;font-weight:800;font-family:"Trebuchet MS","Segoe UI",sans-serif}
+.nextdates[hidden]{display:none}
 .pills{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .pills li{font-size:13px;font-weight:700;background:#fff;border:1.7px solid var(--ink);border-radius:40px;padding:4px 11px}
 .pills li:before{content:"✓ ";color:#1d7a56;font-weight:900}
@@ -291,6 +293,7 @@ footer small{display:block;margin-top:4px;font-weight:600;max-width:44ch}
 <h1>Art classes.<br>Three little<br><em>masterpieces.</em></h1>
 <p>Live online art and craft classes for children aged 6–10. From a tiger made of shapes to a desk buddy made from a box — these are just a few ideas. There is a lot more we can make together over one creative weekend.</p>
 <b>₹499 for all three sessions · 4.5 hours total</b><br>
+<p class="nextdates" id="herodates" hidden></p>
 <div class="hero-btns"><a class="btn" href="#register">Register by email ↗</a><a class="btn alt" href="gallery.html">See the Doodle Gallery ↗</a></div><small>Every weekend · Fri 6:00–7:30 pm · Sat &amp; Sun 11:00 am–12:30 pm IST</small>
 <ul class="pills"><li>NIFT postgraduate teacher</li><li>100% live on Teams</li><li>Recording stays off</li><li>Clear refund policy</li></ul></div>
 <div class="paper"><span class="sticker" aria-hidden="true">Every weekend!</span><svg viewBox="0 0 440 300" role="img" aria-label="Smiling orange tiger with round ears and triangle stripes"><use href="#tiger" width="440" height="300"/></svg><small>Friday’s shape tiger &nbsp; ✦ &nbsp; Shape animals</small></div></section>
@@ -398,12 +401,11 @@ footer small{display:block;margin-top:4px;font-weight:600;max-width:44ch}
 </div>
 <div class="frow">
 <label for="cage"><b>Child’s age *</b><select id="cage" name="Child age" required><option value="">Choose age</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
-<label for="wknd"><b>Preferred weekend *</b><select id="wknd" name="Weekend" required><option value="">Choose a weekend</option><option>This weekend</option><option>Next weekend</option><option>Not sure yet — please guide me</option></select></label>
+<label for="wknd"><b>Pick your weekend *</b><select id="wknd" name="Weekend" required><option value="">Choose a weekend</option><option>Not sure yet — please guide me</option></select></label>
 </div>
 <label for="pnote"><b>Anything we should know? <small>(optional)</small></b><textarea id="pnote" name="Message" maxlength="500" placeholder="E.g. my child loves animals, or we prefer Sunday…"></textarea></label>
 <label class="consent" for="pconsent"><input type="checkbox" id="pconsent" name="Consent" value="Yes" required><span>I’m the parent or guardian and I agree to be contacted by email about this registration. Please don’t include the child’s full name or other personal details.</span></label>
 <p class="fhp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></p>
-<input type="hidden" name="Upcoming weekend dates" id="wkdates" value="">
 <input type="hidden" name="_subject" value="Doodle Weekend registration">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
@@ -423,23 +425,34 @@ function copyText(t){
   try{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();res(ok)}catch(e){res(false)}
  });
 }
-/* next weekend dates in IST */
-(function(){
- const box=el('nextweek'); if(!box) return;
- const now=new Date();
- const ist=new Date(now.getTime()+(now.getTimezoneOffset()+330)*60000);
+/* upcoming weekends in IST: a weekend stays on the list until Friday 4 pm IST (2 hours before Friday's class) */
+function upcomingWeekends(n,nowMs){
+ const ist=new Date((nowMs||Date.now())+330*60000);
  const day=ist.getUTCDay(), hr=ist.getUTCHours();
- let add;
- if(day<5) add=5-day; else if(day===5) add=hr>=19?7:0; else if(day===6) add=6; else add=5;
- const fri=new Date(Date.UTC(ist.getUTCFullYear(),ist.getUTCMonth(),ist.getUTCDate()+add));
- const sun=new Date(fri.getTime()+2*86400000);
- const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
- const dm=function(o){return WD[o.getUTCDay()]+' '+o.getUTCDate()+' '+MO[o.getUTCMonth()]};
- const label=dm(fri)+' – '+dm(sun)+' '+sun.getUTCFullYear();
- box.textContent='Next weekend: '+label+' · All times IST';
- box.hidden=false;
- box.dataset.dates=label;
- if(el('wkdates')) el('wkdates').value=label;
+ let add=(5-day+7)%7;
+ if(day===5&&hr>=16) add=7;
+ const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const out=[];
+ for(let i=0;i<n;i++){
+  const fri=new Date(Date.UTC(ist.getUTCFullYear(),ist.getUTCMonth(),ist.getUTCDate()+add+7*i));
+  const sun=new Date(fri.getTime()+2*86400000);
+  const same=fri.getUTCMonth()===sun.getUTCMonth();
+  const label='Fri '+fri.getUTCDate()+(same?'':' '+MO[fri.getUTCMonth()])+' to Sun '+sun.getUTCDate()+' '+MO[sun.getUTCMonth()];
+  out.push({label:label,value:label+' '+sun.getUTCFullYear()});
+ }
+ return out;
+}
+(function(){
+ const wk=upcomingWeekends(4);
+ const hero=el('herodates');
+ if(hero){hero.textContent='Next classes: '+wk[0].label;hero.hidden=false}
+ const box=el('nextweek');
+ if(box){box.textContent='Next weekend: '+wk[0].label+' · All times IST';box.hidden=false}
+ const sel=el('wknd');
+ if(sel){
+  const last=sel.options[sel.options.length-1];
+  wk.forEach(function(w){const o=document.createElement('option');o.value=w.value;o.textContent=w.label;sel.insertBefore(o,last)});
+ }
 })();
 /* registration form */
 const reg=el('regform');
@@ -450,7 +463,7 @@ if(reg){
   copyText(lastBody).then(function(ok){status.textContent=ok?'Your details are copied. Paste them into an email to '+email+'.':'Could not copy automatically — please select and copy the text, or email '+email+'.';});
  });
  function fallback(data){
-  lastBody='Hi Rashmi! I’d like to register my child for Doodle Weekend (ages 6–10).\n\nParent’s name: '+(data['Parent name']||'')+'\nEmail: '+(data['Email']||'')+'\nChild’s age: '+(data['Child age']||'')+'\nPreferred weekend: '+(data['Weekend']||'')+(data['Upcoming weekend dates']?' ('+data['Upcoming weekend dates']+')':'')+(data['Message']?'\nMessage: '+data['Message']:'')+'\n\nPlease share availability, payment details, what will be built that weekend and the materials list.';
+  lastBody='Hi Rashmi! I’d like to register my child for Doodle Weekend (ages 6–10).\n\nParent’s name: '+(data['Parent name']||'')+'\nEmail: '+(data['Email']||'')+'\nChild’s age: '+(data['Child age']||'')+'\nPreferred weekend: '+(data['Weekend']||'')+(data['Message']?'\nMessage: '+data['Message']:'')+'\n\nPlease share availability, payment details, what will be built that weekend and the materials list.';
   copyBtn.hidden=false;
   status.textContent='We couldn’t send the form automatically just now. Your email app should open with your details ready — press send there. If it doesn’t open, tap “Copy my details” and email '+email+'.';
   window.location.href='mailto:'+email+'?subject='+encodeURIComponent('Doodle Weekend registration')+'&body='+encodeURIComponent(lastBody);
@@ -473,7 +486,6 @@ if(reg){
    const nm=(data['Parent name']||'').split(' ')[0];
    status.textContent='Thank you'+(nm?', '+nm:'')+'! Your registration request has been sent. We’ll reply by email with availability and payment details.';
    reg.reset();
-   if(el('wkdates')) el('wkdates').value=el('nextweek').dataset.dates||'';
   }else{ fallback(data); }
   btn.disabled=false; btn.textContent='Send registration request ↗';
  });
